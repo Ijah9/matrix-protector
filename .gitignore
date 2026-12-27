@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+coverage/
+.env
+*.bak
+
+# Generated artifacts (rebuild with `npm run package:release`)
+dist/

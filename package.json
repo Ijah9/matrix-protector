@@ -1,0 +1,33 @@
+{
+  "name": "matrix-protector",
+  "version": "1.0.0",
+  "description": "A free, open-source, local-first security bot for your browser and computer.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "matrix-protector": "bin/matrix-protector.js"
+  },
+  "scripts": {
+    "start": "node bin/matrix-protector.js start",
+    "scan": "node bin/matrix-protector.js scan",
+    "bot": "node bin/matrix-protector.js bot",
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "build:extension": "node scripts/build-extension.mjs",
+    "package:extension": "node scripts/package-extension.mjs",
+    "package:release": "node scripts/package-release.mjs"
+  },
+  "keywords": [
+    "security",
+    "privacy",
+    "adblock",
+    "fingerprinting",
+    "malware-scanner",
+    "local-first",
+    "open-source"
+  ]
+}

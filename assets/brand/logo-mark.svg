@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="mpLogoTitle mpLogoDesc">
+  <title id="mpLogoTitle">Matrix Protector</title>
+  <desc id="mpLogoDesc">An emerald shield and keyhole emerging from faded coded symbols on an obsidian rounded square.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1a11"/>
+      <stop offset="0.52" stop-color="#050c08"/>
+      <stop offset="1" stop-color="#020504"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#3ee783" stop-opacity="0.24"/>
+      <stop offset="0.58" stop-color="#1a8f4d" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#13442a"/>
+      <stop offset="0.52" stop-color="#0a2416"/>
+      <stop offset="1" stop-color="#04110a"/>
+    </linearGradient>
+    <linearGradient id="shieldStroke" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ddffe7"/>
+      <stop offset="0.38" stop-color="#7cf2a4"/>
+      <stop offset="0.74" stop-color="#34cf72"/>
+      <stop offset="1" stop-color="#a9ffc7"/>
+    </linearGradient>
+    <linearGradient id="rainFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8ffda" stop-opacity="0.58"/>
+      <stop offset="0.42" stop-color="#74f0a0" stop-opacity="0.40"/>
+      <stop offset="0.8" stop-color="#39c975" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2bb862" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="edgeRain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6ffc5" stop-opacity="0.34"/>
+      <stop offset="0.65" stop-color="#59dc8a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#35b96b" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="keyFill" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#e8fff0"/>
+      <stop offset="0.5" stop-color="#a8ffc5"/>
+      <stop offset="1" stop-color="#62e991"/>
+    </linearGradient>
+    <clipPath id="shieldClip">
+      <path d="M256 88 L408 138 V254 C408 339 348 408 256 444 C164 408 104 339 104 254 V138 Z"/>
+    </clipPath>
+    <clipPath id="cardClip">
+      <rect x="16" y="16" width="480" height="480" rx="112"/>
+    </clipPath>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Obsidian tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#halo)"/>
+
+  <!-- Faded code rain in the card background -->
+  <g clip-path="url(#cardClip)" font-family="'SF Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace" font-weight="600" font-size="19" text-anchor="middle" fill="url(#edgeRain)">
+    <text x="48" y="88"><tspan x="48" dy="0">01</tspan><tspan x="48" dy="28">{</tspan><tspan x="48" dy="28">7F</tspan><tspan x="48" dy="28">[ ]</tspan><tspan x="48" dy="28">A9</tspan><tspan x="48" dy="28">10</tspan><tspan x="48" dy="28">&lt;/&gt;</tspan><tspan x="48" dy="28">4E</tspan><tspan x="48" dy="28">01</tspan><tspan x="48" dy="28">0x</tspan><tspan x="48" dy="28">C3</tspan><tspan x="48" dy="28">FF</tspan><tspan x="48" dy="28">10</tspan></text>
+    <text x="84" y="44"><tspan x="84" dy="0">FF</tspan><tspan x="84" dy="28">//</tspan><tspan x="84" dy="28">10</tspan><tspan x="84" dy="28">0x</tspan><tspan x="84" dy="28">C3</tspan><tspan x="84" dy="28">01</tspan><tspan x="84" dy="28">{ }</tspan><tspan x="84" dy="28">A9</tspan><tspan x="84" dy="28">4E</tspan><tspan x="84" dy="28">7F</tspan><tspan x="84" dy="28">[ ]</tspan><tspan x="84" dy="28">01</tspan><tspan x="84" dy="28">10</tspan></text>
+    <text x="428" y="60"><tspan x="428" dy="0">A9</tspan><tspan x="428" dy="28">4E</tspan><tspan x="428" dy="28">01</tspan><tspan x="428" dy="28">{ }</tspan><tspan x="428" dy="28">C3</tspan><tspan x="428" dy="28">7F</tspan><tspan x="428" dy="28">//</tspan><tspan x="428" dy="28">10</tspan><tspan x="428" dy="28">FF</tspan><tspan x="428" dy="28">&lt;/&gt;</tspan><tspan x="428" dy="28">01</tspan><tspan x="428" dy="28">[ ]</tspan><tspan x="428" dy="28">0x</tspan></text>
+    <text x="464" y="104"><tspan x="464" dy="0">C3</tspan><tspan x="464" dy="28">[ ]</tspan><tspan x="464" dy="28">10</tspan><tspan x="464" dy="28">01</tspan><tspan x="464" dy="28">7F</tspan><tspan x="464" dy="28">A9</tspan><tspan x="464" dy="28">0x</tspan><tspan x="464" dy="28">4E</tspan><tspan x="464" dy="28">//</tspan><tspan x="464" dy="28">FF</tspan><tspan x="464" dy="28">10</tspan><tspan x="464" dy="28">{ }</tspan><tspan x="464" dy="28">01</tspan></text>
+  </g>
+
+  <!-- Shield body -->
+  <path d="M256 88 L408 138 V254 C408 339 348 408 256 444 C164 408 104 339 104 254 V138 Z" fill="url(#shieldFill)" fill-opacity="0.83"/>
+
+  <!-- Coded symbols fading inside the shield -->
+  <g clip-path="url(#shieldClip)" font-family="'SF Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace" font-weight="700" font-size="22" text-anchor="middle" fill="url(#rainFade)">
+    <text x="136" y="136"><tspan x="136" dy="0">7F</tspan><tspan x="136" dy="31">[ ]</tspan><tspan x="136" dy="31">A9</tspan><tspan x="136" dy="31">01</tspan><tspan x="136" dy="31">C3</tspan><tspan x="136" dy="31">10</tspan><tspan x="136" dy="31">4E</tspan><tspan x="136" dy="31">0x</tspan><tspan x="136" dy="31">FF</tspan><tspan x="136" dy="31">01</tspan></text>
+    <text x="172" y="118"><tspan x="172" dy="0">0x</tspan><tspan x="172" dy="31">01</tspan><tspan x="172" dy="31">{ }</tspan><tspan x="172" dy="31">10</tspan><tspan x="172" dy="31">&lt;/&gt;</tspan><tspan x="172" dy="31">7F</tspan><tspan x="172" dy="31">A9</tspan><tspan x="172" dy="31">4E</tspan><tspan x="172" dy="31">[ ]</tspan><tspan x="172" dy="31">C3</tspan><tspan x="172" dy="31">//</tspan></text>
+    <text x="208" y="146"><tspan x="208" dy="0">10</tspan><tspan x="208" dy="31">C3</tspan><tspan x="208" dy="31">01</tspan><tspan x="208" dy="31">FF</tspan><tspan x="208" dy="31">0x</tspan><tspan x="208" dy="31">7F</tspan><tspan x="208" dy="31">{ }</tspan><tspan x="208" dy="31">4E</tspan><tspan x="208" dy="31">A9</tspan></text>
+    <text x="304" y="142"><tspan x="304" dy="0">FF</tspan><tspan x="304" dy="31">4E</tspan><tspan x="304" dy="31">[ ]</tspan><tspan x="304" dy="31">7F</tspan><tspan x="304" dy="31">01</tspan><tspan x="304" dy="31">0x</tspan><tspan x="304" dy="31">C3</tspan><tspan x="304" dy="31">A9</tspan><tspan x="304" dy="31">10</tspan></text>
+    <text x="340" y="120"><tspan x="340" dy="0">{ }</tspan><tspan x="340" dy="31">01</tspan><tspan x="340" dy="31">&lt;/&gt;</tspan><tspan x="340" dy="31">10</tspan><tspan x="340" dy="31">FF</tspan><tspan x="340" dy="31">0x</tspan><tspan x="340" dy="31">7F</tspan><tspan x="340" dy="31">[ ]</tspan><tspan x="340" dy="31">C3</tspan><tspan x="340" dy="31">A9</tspan><tspan x="340" dy="31">4E</tspan></text>
+    <text x="376" y="140"><tspan x="376" dy="0">C3</tspan><tspan x="376" dy="31">10</tspan><tspan x="376" dy="31">A9</tspan><tspan x="376" dy="31">01</tspan><tspan x="376" dy="31">//</tspan><tspan x="376" dy="31">4E</tspan><tspan x="376" dy="31">0x</tspan><tspan x="376" dy="31">7F</tspan><tspan x="376" dy="31">FF</tspan></text>
+  </g>
+
+  <!-- Shield edge and highlight -->
+  <path d="M256 88 L408 138 V254 C408 339 348 408 256 444 C164 408 104 339 104 254 V138 Z" fill="none" stroke="url(#shieldStroke)" stroke-width="9" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M256 102 L395 147 V254 C395 330 341 394 256 428 C171 394 117 330 117 254 V147 Z" fill="none" stroke="#d7ffe5" stroke-opacity="0.18" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Keyhole: the thing worth protecting -->
+  <g filter="url(#softGlow)">
+    <circle cx="256" cy="238" r="31" fill="url(#keyFill)"/>
+    <path d="M243 260 H269 L281 346 Q256 360 231 346 Z" fill="url(#keyFill)"/>
+  </g>
+  <circle cx="256" cy="238" r="31" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Quiet arc marks around the keyhole -->
+  <path d="M196 224 A64 64 0 0 1 222 186" fill="none" stroke="#b6ffd0" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round"/>
+  <path d="M290 186 A64 64 0 0 1 316 224" fill="none" stroke="#b6ffd0" stroke-opacity="0.24" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Tile border -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#8af3ad" stroke-opacity="0.26" stroke-width="2.5"/>
+  <rect x="26" y="26" width="460" height="460" rx="103" fill="none" stroke="#d8ffe5" stroke-opacity="0.05" stroke-width="1.5"/>
+</svg>

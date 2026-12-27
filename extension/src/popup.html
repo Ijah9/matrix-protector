@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix Protector Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="glyphs" aria-hidden="true">01 { } 7F &lt;/&gt; A9 0x4D 10 [ ] FF // 4E C3 01 10 0x7F { } 01 A9 FF</div>
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon48.png" width="32" height="32" alt="">
+      <div>
+        <div class="brand-name">MATRIX <span>PROTECTOR</span></div>
+        <div class="brand-sub">Browser Shield · <span id="version">1.0.0</span></div>
+      </div>
+    </div>
+    <div class="chip" id="statusChip"><span class="dot" id="chipDot"></span><span id="chipText">Checking</span></div>
+  </header>
+
+  <section class="status-card" id="statusCard">
+    <div class="status-icon" id="statusIcon" aria-hidden="true">▰</div>
+    <div class="status-copy">
+      <div class="status-title" id="statusTitle">Connecting to your local bot…</div>
+      <div class="status-detail" id="statusDetail">Talking only to 127.0.0.1 on this device.</div>
+    </div>
+    <button type="button" class="icon-btn" id="refreshBtn" title="Sync now" aria-label="Sync now">↻</button>
+  </section>
+
+  <section class="counts" aria-label="Shield coverage">
+    <div class="count"><b id="blockCount">–</b><span>custom blocks</span></div>
+    <div class="count"><b id="allowCount">–</b><span>allowlisted</span></div>
+    <div class="count"><b id="builtinCount">–</b><span>built-in trackers</span></div>
+  </section>
+
+  <section class="controls" aria-label="Web Shield settings">
+    <label class="toggle-row">
+      <span class="toggle-copy"><b>Ad &amp; tracker blocking</b><small>Curated advertising, analytics and fingerprinting networks</small></span>
+      <input type="checkbox" data-key="adTrackerBlocking" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <label class="toggle-row">
+      <span class="toggle-copy"><b>Popup blocker</b><small>Stops popups not tied to a click or key press</small></span>
+      <input type="checkbox" data-key="popupBlocker" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <label class="toggle-row">
+      <span class="toggle-copy"><b>Fingerprint cloak</b><small>Canvas noise, blended WebGL and hardware values</small></span>
+      <input type="checkbox" data-key="fingerprintCloak" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <label class="toggle-row">
+      <span class="toggle-copy"><b>Clipboard peek guard</b><small>Refuses page clipboard reads without a fresh gesture</small></span>
+      <input type="checkbox" data-key="clipboardGuard" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <label class="toggle-row">
+      <span class="toggle-copy"><b>Suspicious-site warnings</b><small>Full-screen warning on high-risk phishing patterns</small></span>
+      <input type="checkbox" data-key="suspiciousSiteWarnings" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+  </section>
+
+  <p class="error" id="errorText" hidden></p>
+
+  <footer class="foot">
+    <span class="local-note"><i></i> Local only · zero telemetry</span>
+    <button type="button" class="open-btn" id="dashboardBtn">Open dashboard →</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

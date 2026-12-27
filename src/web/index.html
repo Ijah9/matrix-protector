@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050a07">
+  <meta name="description" content="Matrix Protector — a free, open-source, local-first security bot that reduces your web fingerprint, blocks ads and popups, audits browser extensions and scans your device for exposure.">
+  <title>Matrix Protector — Private by design. Protected by default.</title>
+  <link rel="icon" href="/brand/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 2.8l1.8 4.7 4.7 1.8-4.7 1.8L12 15.8l-1.8-4.7L5.5 9.3l4.7-1.8L12 2.8Z"/><path d="M18.8 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.2 3v5.2c0 4.5-2.9 8.2-7.2 10.1-4.3-1.9-7.2-5.6-7.2-10.1V6L12 3Z"/><path d="m8.8 12.1 2.2 2.2 4.3-4.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.2 9.5-6.2 9.5 6.2 9.5 6.2-3.5 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M12 3.2v1.4M19.4 6.6l-1 1M4.6 6.6l1 1"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2.8 12.5h4.1L9.2 6l4 12 2.3-5.5h5.7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8.4M17.6 7H20M4 17h2.4M11.6 17H20"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3"/><path d="M12 2.2v2.8M12 19v2.8M2.2 12H5M19 12h2.8"/><path d="m15.5 8.5 3-3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15m-5.3-5.2L19.5 12l-5.3 5.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 6.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 2.8 19.5h18.4L12 3.8Z"/><path d="M12 9.2v4.6M12 16.7h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.4"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10M12 14.2v2.4"/></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 11.2c-2.3 0-3.8 1.7-3.8 4.2 0 2.2-.5 3.8-1.4 5.1"/><path d="M15.8 15.4c0 2.1-.2 3.9-.8 5.6"/><path d="M8.2 11.2c.8-1.4 2.2-2.3 3.8-2.3 1.8 0 3.2.9 4 2.4"/><path d="M12 6.2c-3.9 0-6.6 2.5-6.6 6 0 1.9-.3 3.6-.9 5"/><path d="M18.6 12.3c.2 1 .3 2.1.3 3.1 0 2.1-.2 3.8-.7 5.1"/><path d="M12 2.9c-4.9 0-8.7 2.7-8.7 7.4 0 1.5-.2 2.8-.6 4"/><path d="M17 5.3c2.2 1.2 3.7 3 3.7 5.2 0 1.3.1 2.4.4 3.4"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7.2" y="7.2" width="9.6" height="12.2" rx="4.5"/><path d="M9.2 7.2V5.4M14.8 7.2V5.4M7.2 11.2H3.5M20.5 11.2h-3.7M7.2 16.3H4M20 16.3h-3.2M8.8 14.2h6.4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11.5" rx="2.2"/><path d="M15.5 8.5V6.2A2.2 2.2 0 0 0 13.3 4H6.2A2.2 2.2 0 0 0 4 6.2v7.1a2.2 2.2 0 0 0 2.2 2.2h2.3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.2m-4.2-4L12 14.9l4.2-4.2M4.5 17.2v1.6a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 0 0 6.3 6.3L4 8.5M4 12.5A8 8 0 0 0 17.7 17.7L20 15.5"/><path d="M4 4.5v4h4M20 19.5v-4h-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 4.5H20v6.5M20 4.5l-8.7 8.7M9.5 6.5H6.2A1.7 1.7 0 0 0 4.5 8.2v9.6a1.7 1.7 0 0 0 1.7 1.7h9.6a1.7 1.7 0 0 0 1.7-1.7v-3.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7M10.2 10.7v5M13.8 10.7v5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.3 3.7 5.2 3.7 8.6s-1.3 6.3-3.7 8.6c-2.4-2.3-3.7-5.2-3.7-8.6S9.6 5.7 12 3.4Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7.5L18.5 8v12.5h-12.5V3.5Z"/><path d="M13.3 3.8V8h4.6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 11.6 20 4.4l-6.2 15.2-2.5-6.2L4 11.6Z"/><path d="m11.3 13.4 3.8-3.8"/></symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-glow"></div>
+    <canvas id="glyphRain"></canvas>
+  </div>
+
+  <div class="app" id="app">
+    <div class="nav-scrim" id="navScrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="#overview" aria-label="Matrix Protector — overview">
+        <img class="brand-mark" src="/brand/logo-mark.svg" alt="" width="46" height="46">
+        <span class="brand-copy">
+          <span class="brand-name">MATRIX</span>
+          <span class="brand-sub">PROTECTOR</span>
+        </span>
+      </a>
+
+      <div class="side-chip"><span class="pulse-dot"></span><span>Local-only core</span><span class="side-version" id="sideVersion">v1.0.0</span></div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button type="button" class="nav-item is-active" data-goto="overview"><svg class="icon"><use href="#i-overview"></use></svg><span>Overview</span></button>
+        <button type="button" class="nav-item" data-goto="bot"><svg class="icon"><use href="#i-bot"></use></svg><span>Matrix</span><span class="nav-badge">local</span></button>
+        <button type="button" class="nav-item" data-goto="shield"><svg class="icon"><use href="#i-shield"></use></svg><span>Web Shield</span><span class="nav-count" id="navBlockCount">0</span></button>
+        <button type="button" class="nav-item" data-goto="peek"><svg class="icon"><use href="#i-eye"></use></svg><span>AI Peek Guard</span><span class="nav-alert" id="navPeekAlert" hidden></span></button>
+        <button type="button" class="nav-item" data-goto="activity"><svg class="icon"><use href="#i-activity"></use></svg><span>Activity</span></button>
+      </nav>
+
+      <div class="side-spacer"></div>
+
+      <button type="button" class="side-card" id="sideShieldCard" data-goto="shield">
+        <span class="side-card-top"><span class="side-orbit" aria-hidden="true"></span><span>Browser Shield</span><span class="status-dot" id="sideShieldDot"></span></span>
+        <span class="side-card-title" id="sideShieldTitle">Not connected</span>
+        <span class="side-card-copy" id="sideShieldCopy">Load the extension to switch on web protections.</span>
+        <span class="side-card-link">Open Web Shield <svg class="icon icon-xs"><use href="#i-arrow"></use></svg></span>
+      </button>
+
+      <div class="side-foot">
+        <span>MIT licensed · free forever</span>
+        <button type="button" class="text-btn" data-goto="settings">Settings</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"></use></svg></button>
+          <div class="topbar-title" id="topbarTitle">Overview</div>
+          <div class="topbar-actions">
+            <span class="top-chip ext-chip" id="topExtChip"><span class="dot"></span><span id="topExtText">Shield offline</span></span>
+            <button type="button" class="btn btn-primary" id="scanBtn" data-action="scan"><svg class="icon"><use href="#i-scan"></use></svg><span id="scanBtnLabel">Run quick scan</span></button>
+          </div>
+        </div>
+        <div class="scan-progress" id="scanProgress" hidden><span></span></div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <!-- ============================== OVERVIEW ============================== -->
+        <section class="view is-active" id="view-overview" data-view-panel="overview" aria-labelledby="overviewHeading">
+          <div class="hero card" id="heroCard">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span>SECURITY POSTURE<span class="eyebrow-sep"></span><span id="heroScanMeta">No scan yet</span></div>
+              <h1 id="overviewHeading">Your quiet corner of the internet, <span class="grad-text">guarded.</span></h1>
+              <p class="hero-lead" id="heroLead">Matrix Protector watches the parts of your digital life that leak: trackers, popups, browser fingerprints, risky extensions and suspicious downloads. Everything runs on this device.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary btn-lg" data-action="scan"><svg class="icon"><use href="#i-scan"></use></svg>Run a quick scan</button>
+                <button type="button" class="btn btn-ghost btn-lg" data-goto="bot">Talk to Matrix <svg class="icon"><use href="#i-arrow"></use></svg></button>
+              </div>
+              <div class="hero-trust"><span><i></i>0 telemetry</span><span><i></i>0 accounts</span><span><i></i>127.0.0.1 only</span></div>
+            </div>
+            <div class="hero-score">
+              <div class="score-wrap" id="scoreWrap" data-band="none">
+                <span class="score-orbit orbit-one" aria-hidden="true"></span>
+                <span class="score-orbit orbit-two" aria-hidden="true"></span>
+                <svg viewBox="0 0 240 240" class="score-ring" role="img" aria-labelledby="scoreRingTitle">
+                  <title id="scoreRingTitle">Security posture score</title>
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ecfff2"/>
+                      <stop offset="0.48" stop-color="#7cf2a4"/>
+                      <stop offset="1" stop-color="#2bd36e"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="120" cy="120" r="98" class="score-track"></circle>
+                  <circle cx="120" cy="120" r="98" class="score-progress" id="scoreProgress" stroke-dasharray="615.75" stroke-dashoffset="615.75" transform="rotate(-90 120 120)"></circle>
+                </svg>
+                <div class="score-center">
+                  <span class="score-kicker">POSTURE</span>
+                  <span class="score-number" id="scoreNumber">—</span>
+                  <span class="score-grade" id="scoreGrade">Not scanned</span>
+                </div>
+              </div>
+              <p class="score-caption" id="scoreCaption">Run a quick scan to grade your device.</p>
+            </div>
+            <div class="hero-glyphs" aria-hidden="true"><span>01</span><span>{ }</span><span>7F</span><span>&lt;/&gt;</span><span>A9</span><span>0x4D</span><span>[ ]</span><span>10</span><span>FF</span><span>C3</span></div>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card card">
+              <button type="button" class="stretched" data-goto="shield" aria-label="Open Web Shield"></button>
+              <div class="stat-top"><span class="stat-icon tone-green"><svg class="icon"><use href="#i-shield"></use></svg></span><span class="tone-tag" id="statWebTag">Setup</span></div>
+              <span class="stat-label">Web Shield</span>
+              <strong class="stat-value" id="statWebValue">Not connected</strong>
+              <span class="stat-sub" id="statWebSub">Load the browser extension to block ads, popups and trackers.</span>
+            </article>
+            <article class="stat-card card">
+              <button type="button" class="stretched" data-goto="peek" aria-label="Open AI Peek Guard"></button>
+              <div class="stat-top"><span class="stat-icon tone-violet"><svg class="icon"><use href="#i-eye"></use></svg></span><span class="tone-tag" id="statPeekTag">Not audited</span></div>
+              <span class="stat-label">AI Peek Guard</span>
+              <strong class="stat-value" id="statPeekValue">Not audited</strong>
+              <span class="stat-sub" id="statPeekSub">See which browser extensions can read every page you open.</span>
+            </article>
+            <article class="stat-card card">
+              <button type="button" class="stretched" data-goto="activity" aria-label="Open Activity"></button>
+              <div class="stat-top"><span class="stat-icon tone-blue"><svg class="icon"><use href="#i-bug"></use></svg></span><span class="tone-tag" id="statMalwareTag">Not scanned</span></div>
+              <span class="stat-label">Malware &amp; Spyware</span>
+              <strong class="stat-value" id="statMalwareValue">Not scanned</strong>
+              <span class="stat-sub" id="statMalwareSub">Triage downloads, desktop and temp files for deceptive patterns.</span>
+            </article>
+            <article class="stat-card card">
+              <button type="button" class="stretched" data-goto="shield" aria-label="Open fingerprint cloak settings"></button>
+              <div class="stat-top"><span class="stat-icon tone-amber"><svg class="icon"><use href="#i-fingerprint"></use></svg></span><span class="tone-tag" id="statFpTag">Armed</span></div>
+              <span class="stat-label">Fingerprint Cloak</span>
+              <strong class="stat-value" id="statFpValue">Armed</strong>
+              <span class="stat-sub" id="statFpSub">Canvas noise and blended WebGL values reduce casual tracking.</span>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="card panel findings-panel" aria-labelledby="findingsHeading">
+              <header class="panel-head">
+                <div>
+                  <div class="eyebrow-small">WHAT NEEDS YOU</div>
+                  <h2 id="findingsHeading">Open findings</h2>
+                </div>
+                <span class="panel-meta" id="findingsMeta">—</span>
+              </header>
+              <div id="findingsList" class="findings-list"></div>
+            </section>
+
+            <section class="card panel checks-panel" aria-labelledby="checksHeading">
+              <header class="panel-head">
+                <div>
+                  <div class="eyebrow-small">ALL CHECKS</div>
+                  <h2 id="checksHeading">Security checklist</h2>
+                </div>
+                <span class="panel-meta" id="checksMeta">awaiting scan</span>
+              </header>
+              <div id="checksList" class="checks-list"></div>
+            </section>
+          </div>
+
+          <section class="card panel matrix-note" aria-label="Note from Matrix">
+            <div class="note-avatar"><img src="/brand/icon-256.png" alt="" width="54" height="54"></div>
+            <div class="note-copy">
+              <div class="eyebrow-small">FROM MATRIX</div>
+              <p id="matrixOverviewNote">I have not scanned this machine yet. Start with a quick scan — I will check your firewall, disk encryption, listening ports, startup items, browser extensions and the folders most used to bait downloads.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" data-goto="bot">Ask Matrix <svg class="icon"><use href="#i-arrow"></use></svg></button>
+          </section>
+        </section>
+
+        <!-- ================================ BOT ================================ -->
+        <section class="view" id="view-bot" data-view-panel="bot" aria-labelledby="botHeading" hidden>
+          <div class="view-head">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>YOUR LOCAL SECURITY BOT</div>
+              <h1 id="botHeading">Ask <span class="grad-text">Matrix.</span></h1>
+              <p>Rule-based, on-device and honest about its limits. No cloud AI reads your questions.</p>
+            </div>
+            <span class="info-pill"><i></i>On-device · no LLM</span>
+          </div>
+
+          <div class="bot-shell card">
+            <div class="bot-head">
+              <div class="bot-identity">
+                <img src="/brand/icon-256.png" alt="" width="38" height="38">
+                <div>
+                  <strong>Matrix</strong>
+                  <span><i></i>Ready on this device</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-tiny" id="clearChatBtn">New conversation</button>
+            </div>
+            <div class="chat" id="chatLog" role="log" aria-live="polite" aria-label="Conversation with Matrix"></div>
+            <div class="starter-row" id="starterRow" aria-label="Suggested prompts">
+              <button type="button" class="chip-btn" data-prompt="scan my system">Scan my system</button>
+              <button type="button" class="chip-btn" data-prompt="how protected am I?">How protected am I?</button>
+              <button type="button" class="chip-btn" data-prompt="what extensions can read my pages?">Review my extensions</button>
+              <button type="button" class="chip-btn" data-prompt="is paypal-secure-login.xyz safe?">Check a suspicious link</button>
+              <button type="button" class="chip-btn" data-prompt="what should I fix?">What should I fix?</button>
+            </div>
+            <form class="composer" id="botForm" autocomplete="off">
+              <label class="sr-only" for="botInput">Message Matrix</label>
+              <input id="botInput" name="message" type="text" maxlength="1000" placeholder="Ask Matrix to scan, check a link, or block a domain…" autocomplete="off" spellcheck="false">
+              <button type="submit" class="send-btn" id="botSend" aria-label="Send message"><svg class="icon"><use href="#i-send"></use></svg></button>
+            </form>
+            <div class="composer-foot">
+              <span><svg class="icon icon-xs"><use href="#i-lock"></use></svg>Local rules only — your messages never leave this device.</span>
+              <span>Enter to send</span>
+            </div>
+          </div>
+
+          <div class="prompt-library">
+            <article class="card prompt-card">
+              <span class="prompt-glyph">01</span>
+              <h3>Grade your posture</h3>
+              <p>“Scan my system” checks firewall, disk encryption, open ports, startup items, extensions and files.</p>
+              <button type="button" class="text-btn" data-prompt="scan my system">Try it <svg class="icon icon-xs"><use href="#i-arrow"></use></svg></button>
+            </article>
+            <article class="card prompt-card">
+              <span class="prompt-glyph">02</span>
+              <h3>Vet a link before clicking</h3>
+              <p>“Is example.com safe?” runs local phishing heuristics for look-alike brands, lures, raw IPs and risky endings.</p>
+              <button type="button" class="text-btn" data-prompt="is paypal-secure-login.xyz safe?">Try it <svg class="icon icon-xs"><use href="#i-arrow"></use></svg></button>
+            </article>
+            <article class="card prompt-card">
+              <span class="prompt-glyph">03</span>
+              <h3>Shape your shield</h3>
+              <p>“Block ads.example.com”, “allow example.com”, or “turn off popup blocker” update the Browser Shield directly.</p>
+              <button type="button" class="text-btn" data-prompt="what's on my block list?">Try it <svg class="icon icon-xs"><use href="#i-arrow"></use></svg></button>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============================== WEB SHIELD ============================== -->
+        <section class="view" id="view-shield" data-view-panel="shield" aria-labelledby="shieldHeading" hidden>
+          <div class="view-head">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>WEB SHIELD</div>
+              <h1 id="shieldHeading">Make the web <span class="grad-text">quieter.</span></h1>
+              <p>Block ad networks, stop popups, blunt fingerprinting and choose exactly what your browser is allowed to load.</p>
+            </div>
+            <span class="info-pill" id="shieldSyncPill"><i></i><span id="shieldSyncText">Loading shield…</span></span>
+          </div>
+
+          <div class="shield-layout">
+            <div class="shield-main">
+              <section class="card panel" aria-labelledby="modulesHeading">
+                <header class="panel-head">
+                  <div>
+                    <div class="eyebrow-small">SHIELD MODULES</div>
+                    <h2 id="modulesHeading">Protection, one switch at a time</h2>
+                  </div>
+                  <span class="panel-meta">Saved by the local bot</span>
+                </header>
+                <div class="toggle-grid" id="shieldToggles"></div>
+              </section>
+
+              <section class="card panel" aria-labelledby="listsHeading">
+                <header class="panel-head">
+                  <div>
+                    <div class="eyebrow-small">YOUR RULES</div>
+                    <h2 id="listsHeading">Block &amp; allow lists</h2>
+                  </div>
+                  <span class="panel-meta" id="listsMeta">0 custom</span>
+                </header>
+                <form class="domain-form" id="blockForm" autocomplete="off">
+                  <label class="sr-only" for="blockInput">Domain or URL to block</label>
+                  <input id="blockInput" name="domain" type="text" maxlength="300" placeholder="ads.example.com or https://example.com/path" autocomplete="off" spellcheck="false">
+                  <button type="submit" class="btn btn-primary">Block domain</button>
+                </form>
+                <div class="list-grid">
+                  <div class="domain-column">
+                    <h3>Blocked by you <span id="userBlockCount">0</span></h3>
+                    <div id="userBlockList" class="domain-list"></div>
+                  </div>
+                  <div class="domain-column">
+                    <h3>Allowed <span id="allowCount">0</span></h3>
+                    <div id="allowList" class="domain-list"></div>
+                  </div>
+                </div>
+                <p class="panel-hint">Allow rules override both custom blocks and the built-in tracker list. Changes sync to the extension within a minute, or instantly from its refresh button.</p>
+              </section>
+
+              <section class="card panel" aria-labelledby="builtinHeading">
+                <header class="panel-head">
+                  <div>
+                    <div class="eyebrow-small">SHIPPED WITH MATRIX PROTECTOR</div>
+                    <h2 id="builtinHeading">Built-in tracker shield</h2>
+                  </div>
+                  <span class="count-pill" id="builtinCountPill">0 domains</span>
+                </header>
+                <p class="panel-lead">A small, human-reviewed set of advertising, analytics, social-pixel and fingerprinting networks. It ships inside the codebase — no remote filter list, no opaque subscription.</p>
+                <div class="category-bars" id="categoryBars"></div>
+              </section>
+            </div>
+
+            <aside class="shield-side">
+              <section class="card panel setup-card" id="extensionSetup">
+                <div class="browser-mock" aria-hidden="true">
+                  <div class="browser-bar"><span></span><span></span><span></span><code>127.0.0.1</code></div>
+                  <div class="browser-body">
+                    <img src="/brand/logo-mark.svg" alt="" width="40" height="40">
+                    <div><b>Matrix Protector Shield</b><small id="browserMockStatus">Waiting to connect…</small></div>
+                  </div>
+                </div>
+                <div class="eyebrow-small">BROWSER EXTENSION</div>
+                <h2 id="extSetupTitle">Connect your browser</h2>
+                <p class="setup-lead" id="extSetupLead">The extension is the part that lives in Chrome, Edge, Brave or another Chromium browser. It works even when this dashboard is closed.</p>
+                <ol class="steps" id="extSteps">
+                  <li><span>1</span><div><b>Get the extension</b><small>Download the ZIP below, then unzip it to a folder you can keep.</small></div></li>
+                  <li><span>2</span><div><b>Open your browser’s extensions page</b><small>Go to <code>chrome://extensions</code> (or <code>edge://extensions</code>) and switch on Developer mode.</small></div></li>
+                  <li><span>3</span><div><b>Load the unpacked folder</b><small>Choose “Load unpacked” and select the unzipped <code>extension</code> folder.</small></div></li>
+                  <li><span>4</span><div><b>Pin the shield</b><small>Pin Matrix Protector Shield, then open this dashboard again. It will turn green within a few seconds.</small></div></li>
+                </ol>
+                <div class="path-label">Extension folder on this computer</div>
+                <div class="path-box"><code id="extensionPath">Loading…</code><button type="button" class="copy-btn" id="copyPathBtn" aria-label="Copy extension folder path"><svg class="icon icon-xs"><use href="#i-copy"></use></svg></button></div>
+                <div class="setup-actions">
+                  <button type="button" class="btn btn-primary" id="downloadExtBtn" disabled><svg class="icon"><use href="#i-download"></use></svg>Download extension</button>
+                  <button type="button" class="btn btn-ghost" id="copyPathBtn2">Copy folder path</button>
+                </div>
+                <p class="panel-hint">Runs in Chromium browsers on macOS, Windows and Linux: Chrome, Edge, Brave, Arc, Vivaldi and Opera. Firefox is not supported yet.</p>
+              </section>
+
+              <section class="card panel privacy-card">
+                <span class="privacy-lock"><svg class="icon"><use href="#i-lock"></use></svg></span>
+                <h3>Private by architecture</h3>
+                <p>The extension talks only to <code>127.0.0.1</code>. No analytics, accounts or remote filter lists. Your block lists and settings stay in a private folder on this computer.</p>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ============================= AI PEEK GUARD ============================= -->
+        <section class="view" id="view-peek" data-view-panel="peek" aria-labelledby="peekHeading" hidden>
+          <div class="view-head">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>AI PEEK GUARD</div>
+              <h1 id="peekHeading">See what can <span class="grad-text">read your pages.</span></h1>
+              <p>AI assistants, summarizers and writing helpers often ask to read every site you open. This audit shows what is installed and what it can reach.</p>
+            </div>
+            <button type="button" class="btn btn-ghost" data-action="scan"><svg class="icon"><use href="#i-refresh"></use></svg>Rescan</button>
+          </div>
+
+          <div class="peek-top">
+            <section class="card peek-summary" id="peekSummaryCard">
+              <div class="eyebrow-small">AI PAGE READERS</div>
+              <div class="peek-number"><span id="peekAiCount">0</span><small id="peekAiUnit">extensions with all-site access</small></div>
+              <p id="peekSummaryText">Run a scan to audit the browser profiles on this computer.</p>
+              <div class="peek-legend"><span><i class="lg-red"></i>Needs review</span><span><i class="lg-amber"></i>Broad access</span><span><i class="lg-green"></i>Scoped</span></div>
+            </section>
+            <section class="card peek-browsers">
+              <div class="eyebrow-small">PROFILES CHECKED</div>
+              <h3>Where you browse</h3>
+              <div id="peekBrowsers" class="browser-chips"></div>
+              <p class="panel-hint" id="peekAuditMeta">No audit yet. Matrix checks Chrome, Edge, Brave, Chromium, Vivaldi, Arc and Firefox profiles in their usual locations.</p>
+            </section>
+          </div>
+
+          <section class="card panel" aria-labelledby="extensionsHeading">
+            <header class="panel-head">
+              <div>
+                <div class="eyebrow-small">INSTALLED EXTENSIONS</div>
+                <h2 id="extensionsHeading">Permission review</h2>
+              </div>
+              <div class="seg-control" id="peekFilter" role="group" aria-label="Filter extensions">
+                <button type="button" class="seg-btn is-active" data-filter="all">All</button>
+                <button type="button" class="seg-btn" data-filter="ai">AI-capable</button>
+                <button type="button" class="seg-btn" data-filter="flagged">Needs review</button>
+              </div>
+            </header>
+            <div id="peekExtensions" class="ext-list"></div>
+          </section>
+
+          <div class="advice-grid">
+            <article class="card advice-card">
+              <span class="advice-num">01</span>
+              <h3>Why it matters</h3>
+              <p>An extension with “read and change all your data on all websites” can see page text, forms and sometimes clipboard content. If that extension is an AI helper, whatever is on screen may be sent to its servers.</p>
+            </article>
+            <article class="card advice-card">
+              <span class="advice-num">02</span>
+              <h3>What to do</h3>
+              <p>Remove extensions you do not use. In your browser’s extension settings, change broad ones from “on all sites” to “on click” or specific sites. Check each AI tool’s privacy settings before pasting anything sensitive.</p>
+            </article>
+            <article class="card advice-card">
+              <span class="advice-num">03</span>
+              <h3>What Matrix can’t do</h3>
+              <p>Matrix audits permissions; it cannot see an extension’s server-side behaviour or stop one from sending data once you grant it access. It never disables extensions on its own.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============================== ACTIVITY ============================== -->
+        <section class="view" id="view-activity" data-view-panel="activity" aria-labelledby="activityHeading" hidden>
+          <div class="view-head">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>ACTIVITY</div>
+              <h1 id="activityHeading">A local record of <span class="grad-text">what happened.</span></h1>
+              <p>Scans, shield changes, blocked popups and warned pages — stored only on this computer and capped at 300 entries.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-ghost" id="exportBtn"><svg class="icon"><use href="#i-download"></use></svg>Export report</button>
+              <button type="button" class="btn btn-ghost btn-danger-ghost" id="clearActivityBtn"><svg class="icon"><use href="#i-trash"></use></svg>Clear</button>
+            </div>
+          </div>
+          <section class="card panel activity-panel">
+            <div id="activityList" class="activity-list"></div>
+          </section>
+        </section>
+
+        <!-- ============================== SETTINGS ============================== -->
+        <section class="view" id="view-settings" data-view-panel="settings" aria-labelledby="settingsHeading" hidden>
+          <div class="view-head">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>SETTINGS &amp; LIMITS</div>
+              <h1 id="settingsHeading">Honest by <span class="grad-text">design.</span></h1>
+              <p>What Matrix Protector stores, what it can do for you, and what no local tool can honestly promise.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <section class="card panel">
+              <span class="settings-icon tone-green"><svg class="icon"><use href="#i-lock"></use></svg></span>
+              <h2>Privacy by design</h2>
+              <ul class="tick-list">
+                <li><svg class="icon icon-xs"><use href="#i-check"></use></svg><span><b>No telemetry, ever.</b> The core makes zero outbound network requests. Your browser loads nothing from a third-party CDN here.</span></li>
+                <li><svg class="icon icon-xs"><use href="#i-check"></use></svg><span><b>No account, no cloud AI.</b> Matrix is a deterministic local bot. Open source under the MIT license.</span></li>
+                <li><svg class="icon icon-xs"><use href="#i-check"></use></svg><span><b>Loopback only.</b> The dashboard and extension API bind to <code>127.0.0.1</code> with a per-launch session token.</span></li>
+                <li><svg class="icon icon-xs"><use href="#i-check"></use></svg><span><b>Private data folder.</b> Settings, reports and activity are stored with owner-only permissions in your user profile.</span></li>
+              </ul>
+              <div class="data-box"><span>Local data folder</span><code id="settingsDataDir">…</code></div>
+            </section>
+
+            <section class="card panel">
+              <span class="settings-icon tone-amber"><svg class="icon"><use href="#i-alert"></use></svg></span>
+              <h2>What Matrix Protector does not do</h2>
+              <ul class="limit-list">
+                <li>It is <b>not a replacement for antivirus</b> or a real-time file shield. File triage uses known test hashes, filename deception rules and script heuristics.</li>
+                <li>It cannot detect or remove <b>kernel malware, spyware with OS-level access, or a compromised firmware</b>.</li>
+                <li>Fingerprint cloaking reduces <b>casual fingerprinting</b>; it cannot make you anonymous online and may break canvas-heavy sites.</li>
+                <li>Ad blocking covers a <b>curated network list</b>. First-party ads, unlisted networks and some popups will still get through; the popup guard may occasionally block a legitimate popup not tied to a gesture.</li>
+                <li>It does not encrypt your traffic, act as a VPN, monitor the dark web, or check breached password databases.</li>
+                <li>Heuristics can produce <b>false positives and false negatives</b>. A clean scan is not a guarantee that a device is uncompromised.</li>
+              </ul>
+            </section>
+
+            <section class="card panel">
+              <span class="settings-icon tone-blue"><svg class="icon"><use href="#i-file"></use></svg></span>
+              <h2>Your data controls</h2>
+              <p class="panel-lead">Everything here belongs to you. Export a full copy of your status and latest scan, or clear the local activity history without touching your block lists or settings.</p>
+              <div class="setting-actions">
+                <button type="button" class="btn btn-primary" id="exportBtn2"><svg class="icon"><use href="#i-download"></use></svg>Export JSON report</button>
+                <button type="button" class="btn btn-ghost" id="clearActivityBtn2"><svg class="icon"><use href="#i-trash"></use></svg>Clear activity history</button>
+              </div>
+              <p class="panel-hint">Nothing is ever uploaded. Removing the local data folder resets Matrix Protector completely.</p>
+            </section>
+
+            <section class="card panel">
+              <span class="settings-icon tone-violet"><svg class="icon"><use href="#i-bot"></use></svg></span>
+              <h2>About Matrix Protector</h2>
+              <div class="about-rows">
+                <div><span>Version</span><code id="aboutVersion">1.0.0</code></div>
+                <div><span>License</span><code>MIT · free to use, modify &amp; share</code></div>
+                <div><span>Runtime</span><code>Node.js 20+ · zero runtime dependencies</code></div>
+                <div><span>Extension</span><code>Chromium MV3 · Chrome, Edge, Brave, Arc, Vivaldi, Opera</code></div>
+                <div><span>Cloud calls</span><code>none</code></div>
+              </div>
+              <p class="panel-hint">If you find a security problem, please report it privately as described in <code>SECURITY.md</code> rather than opening a public issue.</p>
+            </section>
+          </div>
+        </section>
+
+        <div class="boot-error card" id="bootError" hidden>
+          <h2>The local bot did not answer.</h2>
+          <p>Make sure <code>matrix-protector start</code> is still running in your terminal, then reload this page. Nothing is sent anywhere else.</p>
+        </div>
+      </main>
+
+      <footer class="page-foot">
+        <span>Matrix Protector reduces risk; no tool can make you unhackable.</span>
+        <span class="foot-sep">·</span>
+        <button type="button" class="text-btn" data-goto="settings">Read the limits</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
