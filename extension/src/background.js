@@ -18,7 +18,9 @@ const DEFAULT_SETTINGS = {
   popupBlocker: true,
   fingerprintCloak: true,
   clipboardGuard: true,
-  suspiciousSiteWarnings: true
+  suspiciousSiteWarnings: true,
+  queryParamStrip: true,
+  referrerTrim: true
 };
 const GUARD_SCRIPTS = [
   { id: 'mp-fingerprint', file: 'src/guard/fingerprint.js', setting: 'fingerprintCloak' },

@@ -232,7 +232,9 @@ test('shield block/allow flows update status, snapshot, activity and classificat
     popupBlocker: true,
     fingerprintCloak: true,
     clipboardGuard: true,
-    suspiciousSiteWarnings: true
+    suspiciousSiteWarnings: true,
+    queryParamStrip: true,
+    referrerTrim: true
   });
   assert.equal(initial.privacy.localOnly, true);
   assert.equal(initial.privacy.telemetry, false);

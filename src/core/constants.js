@@ -9,7 +9,9 @@ export const SETTING_KEYS = [
   'popupBlocker',
   'fingerprintCloak',
   'clipboardGuard',
-  'suspiciousSiteWarnings'
+  'suspiciousSiteWarnings',
+  'queryParamStrip',
+  'referrerTrim'
 ];
 
 export const DEFAULT_SETTINGS = Object.freeze({
@@ -17,5 +19,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   popupBlocker: true,
   fingerprintCloak: true,
   clipboardGuard: true,
-  suspiciousSiteWarnings: true
+  suspiciousSiteWarnings: true,
+  queryParamStrip: true,
+  referrerTrim: true
 });

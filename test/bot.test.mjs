@@ -89,7 +89,7 @@ test('scan intents run quick/full scans, persist the report and summarize priori
   assert.equal(quick.refresh, true);
   assert.equal(quick.scan.mode, 'quick');
   assert.match(quick.reply, /posture score 88\/100 \(B, good posture\)/);
-  assert.match(quick.reply, /1 checks passed, 2 warned, 0 failed, 0 could not be verified/);
+  assert.match(quick.reply, /2 checks passed, 3 warned, 0 failed, 0 could not be verified/);
   assert.match(quick.reply, /Top priorities:/);
   assert.match(quick.reply, /Network Exposure/);
   assert.deepEqual(quick.actions.map((action) => action.send), ['what should I fix?', 'how protected am I?']);
@@ -123,7 +123,7 @@ test('scan replies mention truncation and use clean wording when nothing needs f
   const { service } = await withService(t, { scanner });
 
   const scan = await service.botMessage('scan my system');
-  assert.match(scan.reply, /2 checks passed, 0 warned, 0 failed, 0 could not be verified/);
+  assert.match(scan.reply, /3 checks passed, 0 warned, 0 failed, 0 could not be verified/);
   assert.match(scan.reply, /No actionable issues surfaced in this pass\./);
   assert.match(scan.reply, /file scan hit its coverage limit, so it was partial/);
   assert.deepEqual(scan.actions.map((action) => action.send), ['how protected am I?', 'what extensions can read my pages?']);

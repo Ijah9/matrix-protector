@@ -12,7 +12,9 @@ const SETTING_LABELS = {
   popupBlocker: 'Popup blocker',
   fingerprintCloak: 'Fingerprint cloak',
   clipboardGuard: 'Clipboard peek guard',
-  suspiciousSiteWarnings: 'Suspicious-site warnings'
+  suspiciousSiteWarnings: 'Suspicious-site warnings',
+  queryParamStrip: 'Query parameter stripping',
+  referrerTrim: 'Referrer trimming'
 };
 
 export class MatrixProtectorService {

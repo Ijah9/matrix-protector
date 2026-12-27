@@ -433,7 +433,7 @@ function renderOverview(status) {
     findingsHost.appendChild(emptyState({
       icon: 'i-scan',
       title: 'Nothing to review yet',
-      text: 'A quick scan checks eight areas — browser shield, firewall, disk encryption, open ports, startup items, AI Peek Guard, file triage and hosts file.',
+      text: 'A quick scan checks nine areas — browser shield, firewall, disk encryption, open ports, startup items, AI Peek Guard, file triage, hosts file and kernel/firmware integrity.',
       action: { label: 'Run a quick scan', action: 'scan' }
     }));
   } else {

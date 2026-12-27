@@ -78,7 +78,7 @@ contacts the internet.
 
 ## 5. How detections work
 
-### Posture scan (8 weighted checks, 100 points)
+### Posture scan (9 weighted checks, 100 points)
 
 Each check is one of `pass`, `warn`, `fail` or `unknown`. The score is the
 weighted share of earned points: pass earns full weight, warn/unknown earn
@@ -93,6 +93,10 @@ half, fail earns zero. A scan grade is reported with the score.
 6. **AI Peek Guard** (16) — browser extension manifest audit.
 7. **Malware & Spyware Triage** (16) — file scan.
 8. **Hosts File Integrity** (6) — well-known domains redirected in the hosts file.
+9. **Kernel & Firmware Integrity** (10) — kernel taint flags, lockdown mode,
+   Secure Boot status, loaded kernel extensions, system extensions, boot
+   security policy. Exposure of these indicators is local-only and does not
+   prove active compromise.
 
 If a check cannot run (missing command, unsupported OS, permission error) it is
 reported as `unknown`, never as `pass`.
@@ -140,11 +144,19 @@ URLs accumulate weights and land in `dangerous` (45+), `caution` (22–44),
 
 ## 6. Out of scope and known limitations
 
-Matrix Protector does **not** protect against, and cannot detect:
+Matrix Protector does **not** protect against, and cannot definitively detect:
 
 - **Targeted attacks or a compromised OS.** Kernel malware, rootkits, firmware
   implants, malicious drivers, a compromised browser binary or an attacker with
   your user/root session are outside what this architecture can see.
+- **Kernel/firmware compromise indicators.** The kernel and firmware integrity
+  checks expose configuration weaknesses (kernel taint flags, disabled lockdown,
+  Secure Boot status) but cannot distinguish between legitimate driver loading
+  and malicious compromise, or between firmware weaknesses and active implants.
+- **Browser extension server behaviour.** AI Peek Guard and the browser compromise
+  audit read extension manifests only. They cannot see an extension's server-side
+  behaviour, what data it exfiltrates, or whether a seemingly harmless extension
+  is malicious or AI-capable in practice.
 - **Real-time malware.** There is no file-system minifilter/EndpointSecurity
   driver, no process monitoring, no behavioural engine, no ransomware rollback
   and no quarantine. File checks are on-demand heuristics plus a tiny hash set.
@@ -159,6 +171,12 @@ Matrix Protector does **not** protect against, and cannot detect:
   code actually does with data.
 - **Anonymity.** Fingerprint cloaking is a blunt local perturbation. It does not
   hide your IP address, clear cookies or defeat sophisticated fingerprinting.
+  Kernel/firmware integrity checks and browser compromise audits expose
+  configuration weaknesses but do not provide anonymity guarantees: they expose
+  local indicators only, not active compromise or network behaviour changes.
+- **Other browsers.** The Shield extension supports Chromium browsers. Firefox
+  is audited by AI Peek Guard but the extension does not run there; Safari is
+  not supported.
 - **Other browsers.** The Shield extension supports Chromium browsers. Firefox
   is audited by AI Peek Guard but the extension does not run there; Safari is
   not supported.

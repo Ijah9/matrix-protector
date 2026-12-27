@@ -117,7 +117,7 @@ matrix-protector status
 
 The dashboard has six views:
 
-- **Overview** — posture score, open findings, eight-check checklist, four
+- **Overview** — posture score, open findings, nine-check checklist, five
   status tiles.
 - **Matrix** — the local rule-based bot. It can run scans, check links, block
   or allow domains, toggle shield settings, summarize posture and audit

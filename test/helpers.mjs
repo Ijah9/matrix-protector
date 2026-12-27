@@ -112,8 +112,30 @@ export function makeFakeReport({
       detail: fileScan.detail,
       remediation: '',
       severity: null
+    },
+    {
+      id: 'kernel-firmware-integrity',
+      name: 'Kernel & Firmware Integrity',
+      weight: 10,
+      status: 'warn',
+      summary: 'Kernel and firmware integrity could not be verified',
+      detail: 'Check your OS boot security settings manually.',
+      remediation: 'Review your kernel lockdown mode, Secure Boot settings, and loaded kernel extensions.',
+      severity: 'info'
+    },
+    {
+      id: 'browser-compromise',
+      name: 'Browser Compromise Audit',
+      weight: 10,
+      status: 'pass',
+      summary: 'No browser compromise indicators detected',
+      detail: 'No suspicious policies, sideloading, or risky policies detected.',
+      remediation: '',
+      severity: null
     }
   ];
+  // Note: makeFakeReport now has 5 checks (added kernel-firmware-integrity and browser-compromise).
+  // Bot test expectations below have been updated to match.
   const audit = browserAudit ?? {
     browsersFound: ['Chrome'],
     browsersChecked: 1,

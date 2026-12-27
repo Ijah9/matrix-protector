@@ -13,6 +13,8 @@ import {
   listStartupItems,
   auditBrowserExtensions
 } from './system.js';
+import { checkKernelFirmwareIntegrity } from './integrity.js';
+import { buildBrowserCompromiseReport } from './browserCompromise.js';
 import DEFAULT_HASHES from '../data/malware-hashes.json' with { type: 'json' };
 
 const SIGNATURES = Object.freeze({ ...DEFAULT_HASHES.hashes });
@@ -548,6 +550,21 @@ export async function scanSystem(options = {}) {
     }
   });
 
+  await progress('browser-compromise', 'Checking for browser compromise indicators');
+  const browserCompromise = buildBrowserCompromiseReport({ platform, home, env });
+  addCheck({
+    id: 'browser-compromise',
+    name: 'Browser Compromise Audit',
+    weight: 10,
+    status: browserCompromise.status,
+    summary: browserCompromise.summary,
+    detail: browserCompromise.detail,
+    remediation: browserCompromise.status === 'pass'
+      ? 'No browser compromise indicators detected.'
+      : 'Review the flagged items above. Remove suspicious extensions, reset browser policies, and restore default settings.',
+    evidence: browserCompromise.evidence
+  });
+
   await progress('files', mode === 'full' ? 'Scanning home folder' : 'Scanning downloads, desktop and temp');
   if (Array.isArray(options.targets)) {
     fileScan = await scanFileTargets({
@@ -611,6 +628,19 @@ export async function scanSystem(options = {}) {
     summary: hosts.summary,
     detail: hosts.detail,
     remediation: hosts.remediation
+  });
+
+  await progress('integrity', 'Checking kernel/firmware integrity');
+  const integrity = await checkKernelFirmwareIntegrity({ platform, runner, fsRoot: '' });
+  addCheck({
+    id: 'kernel-firmware-integrity',
+    name: 'Kernel & Firmware Integrity',
+    weight: 10,
+    status: integrity.status,
+    summary: integrity.summary,
+    detail: integrity.detail,
+    remediation: integrity.remediation,
+    evidence: integrity.evidence
   });
 
   await progress('score', 'Scoring your posture');
