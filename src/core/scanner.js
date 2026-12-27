@@ -697,3 +697,153 @@ export async function scanSystem(options = {}) {
     startup
   };
 }
+
+/** Read system DNS configuration from /etc/resolv.conf or equivalent. */
+export async function checkSecureDNS(platform = process.platform) {
+  if (platform === 'darwin') {
+    // On macOS, check /etc/resolv.conf for known DNS servers
+    // and whether using Cloudflare/Google DNS vs ISP defaults
+    const res = await run('cat', ['/etc/resolv.conf'], { timeout: 2000 });
+    if (res.missing) {
+      return {
+        status: 'unknown',
+        summary: 'Could not read DNS configuration',
+        detail: 'Could not read /etc/resolv.conf.',
+        remediation: 'Check System Settings → Network → DNS or contact your network administrator.'
+      };
+    }
+    const dnsServers = res.stdout.match(/nameserver\s+([^\s]+)/gi);
+    if (!dnsServers || dnsServers.length === 0) {
+      return {
+        status: 'unknown',
+        summary: 'No nameservers found in resolv.conf',
+        detail: 'No DNS servers configured.',
+        remediation: 'Configure DNS servers in System Settings → Network → DNS.'
+      };
+    }
+    const secureServers = ['1.1.1.1', '1.1.1.2', '8.8.8.8', '9.9.9.9'].some((s) =>
+      dnsServers.some((d) => d.includes(s))
+    );
+    if (secureServers) {
+      return {
+        status: 'pass',
+        summary: 'Secure DNS servers detected',
+        detail: 'System using Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS.',
+        remediation: ''
+      };
+    }
+    return {
+      status: 'warn',
+      summary: 'Using ISP DNS servers',
+      detail: 'System is using DNS servers provided by your Internet Service Provider.',
+      remediation: 'Consider using Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS for improved privacy.'
+    };
+  }
+  if (platform === 'linux') {
+    const res = await run('resolvectl', ['status'], { timeout: 3000 });
+    if (res.missing) {
+      // Fall back to /etc/resolv.conf
+      const res2 = await run('cat', ['/etc/resolv.conf'], { timeout: 2000 });
+      if (res2.missing) {
+        return {
+          status: 'unknown',
+          summary: 'Could not determine DNS configuration',
+          detail: 'Neither resolvectl nor /etc/resolv.conf is available.',
+          remediation: 'Check your network configuration.'
+        };
+      }
+      const dnsServers = res2.stdout.match(/nameserver\s+([^\s]+)/gi);
+      if (!dnsServers || dnsServers.length === 0) {
+        return {
+          status: 'unknown',
+          summary: 'No nameservers found in resolv.conf',
+          detail: 'No DNS servers configured.',
+          remediation: 'Configure DNS servers in /etc/resolv.conf.'
+        };
+      }
+      const secureServers = ['1.1.1.1', '1.1.1.2', '8.8.8.8', '9.9.9.9'].some((s) =>
+        dnsServers.some((d) => d.includes(s))
+      );
+      if (secureServers) {
+        return {
+          status: 'pass',
+          summary: 'Secure DNS servers detected',
+          detail: 'System using Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS.',
+          remediation: ''
+        };
+      }
+      return {
+        status: 'warn',
+        summary: 'Using ISP DNS servers',
+        detail: 'System is using DNS servers provided by your Internet Service Provider.',
+        remediation: 'Consider using Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS for improved privacy.'
+      };
+    }
+    // resolvectl available
+    const dnsLine = res.stdout.match(/DNS Servers: (.+)/);
+    if (dnsLine) {
+      const dnsServers = dnsLine[1].split(',').map((s) => s.trim());
+      const secureServers = ['1.1.1.1', '1.1.1.2', '8.8.8.8', '9.9.9.9'].some((s) =>
+        dnsServers.some((d) => d.includes(s))
+      );
+      if (secureServers) {
+        return {
+          status: 'pass',
+          summary: 'Secure DNS servers detected',
+          detail: 'System using Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS.',
+          remediation: ''
+        };
+      }
+    }
+    return {
+      status: 'warn',
+      summary: 'DNS configuration via systemd-resolved',
+      detail: 'System DNS configured but not identified as secure.',
+      remediation: 'Consider switching to Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS.'
+    };
+  }
+  if (platform === 'win32') {
+    // On Windows, check via ipconfig /all
+    const res = await run('ipconfig', ['/all'], { timeout: 8000 });
+    if (res.missing) {
+      return {
+        status: 'unknown',
+        summary: 'Could not read DNS configuration',
+        detail: 'ipconfig not available.',
+        remediation: 'Check Network and Sharing Center → Adapter Settings → IPv4 DNS.'
+      };
+    }
+    const dnsServers = res.stdout.match(/DNS Servers\.\s+\(\[\d+\.\d+\.\d+\.\d+\]\)\s+([^\s]+)/gi);
+    if (!dnsServers || dnsServers.length === 0) {
+      return {
+        status: 'unknown',
+        summary: 'No DNS servers found',
+        detail: 'No DNS servers configured.',
+        remediation: 'Set DNS servers in Network Adapter Settings.'
+      };
+    }
+    const secureServers = ['1.1.1.1', '1.1.1.2', '8.8.8.8', '9.9.9.9'].some((s) =>
+      dnsServers.some((d) => d.includes(s))
+    );
+    if (secureServers) {
+      return {
+        status: 'pass',
+        summary: 'Secure DNS servers detected',
+        detail: 'System using Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS.',
+        remediation: ''
+      };
+    }
+    return {
+      status: 'warn',
+      summary: 'Using ISP DNS servers',
+      detail: 'System is using DNS servers provided by your Internet Service Provider.',
+      remediation: 'Consider using Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS for improved privacy.'
+    };
+  }
+  return {
+    status: 'unknown',
+    summary: 'DNS check not implemented for this platform',
+    detail: `DNS security check is not implemented for ${platform}.`,
+    remediation: 'Check your DNS settings manually.'
+  };
+}
